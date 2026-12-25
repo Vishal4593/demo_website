@@ -1,0 +1,281 @@
+.hero {
+  min-height: 100vh;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 8%;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  color: var(--dark);
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand span,
+.surname {
+  color: var(--accent);
+}
+
+.nav-items {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 34px);
+  list-style: none;
+}
+
+.nav-items a {
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.nav-items a:hover {
+  color: var(--accent);
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--dark);
+  font-size: 1rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(12deg);
+}
+
+.hero-container {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  padding: 50px 8%;
+}
+
+.hero-left,
+.hero-right {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-left {
+  display: flex;
+  align-items: center;
+}
+
+.hero-left-wrapper {
+  max-width: 650px;
+  padding: 35px 35px 35px 0;
+}
+
+.hero-greeting {
+  color: var(--accent);
+  font-size: 1.45rem;
+  margin-bottom: 12px;
+}
+
+.hero-left-wrapper h1 {
+  color: var(--dark);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.12;
+  font-weight: 600;
+}
+
+.hero-left-wrapper h2 {
+  margin-top: 18px;
+  color: var(--text);
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 400;
+}
+
+.hero-description {
+  max-width: 480px;
+  margin-top: 18px;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #fff;
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--dark);
+  border-color: var(--border);
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-3px);
+}
+
+.secondary-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-right {
+  position: relative;
+  min-height: min(620px, 72vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 5% 0 5% 8%;
+  background: var(--accent);
+  border-radius: 48% 12% 12% 48%;
+  opacity: 0.95;
+}
+
+.hero-right img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(90%, 500px);
+  max-height: 72vh;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    padding-inline: 5%;
+  }
+
+  .hero-container {
+    padding-inline: 5%;
+  }
+
+  .hero-right {
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 12px;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .nav-items {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 5px 0;
+  }
+
+  .nav-items a {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .hero-container {
+    min-height: auto;
+    flex-direction: column;
+    text-align: center;
+    padding-top: 55px;
+    gap: 20px;
+  }
+
+  .hero-left {
+    justify-content: center;
+  }
+
+  .hero-left-wrapper {
+    padding: 0;
+  }
+
+  .hero-description {
+    margin-inline: auto;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .hero-right {
+    width: 100%;
+    min-height: 360px;
+  }
+
+  .hero-bg {
+    inset: 5% 5% 0;
+    border-radius: 45% 45% 12px 12px;
+  }
+
+  .hero-right img {
+    max-height: 400px;
+    width: min(85%, 360px);
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-left-wrapper h1 {
+    font-size: 2.35rem;
+  }
+
+  .hero-right {
+    min-height: 300px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    padding-inline: 16px;
+    font-size: 0.85rem;
+  }
+}

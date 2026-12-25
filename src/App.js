@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react'
+import './App.css'
+import About from './component/about/About'
+import Contact from './component/contact/Contact'
+import Hero from './component/hero/Hero'
+import Projects from './component/projects/Projects'
+import Services from './component/services/Services'
 
 function App() {
+  const [theme, setTheme] = useState('light')
+
+  const toggleTheme = () => {
+    setTheme(currentTheme => currentTheme === 'light' ? 'dark' : 'light')
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className={`App ${theme}`}>
+      <Hero theme={theme} toggleTheme={toggleTheme} />
+      <main>
+        <About />
+        <Projects />
+        <Services />
+        <Contact />
+      </main>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App

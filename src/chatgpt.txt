@@ -1,0 +1,707 @@
+i like the design u gave. can you the design for the other pages and App.css also.and i forgot to build service componnet give that also.Finish the responsive also.And also add light/dark toggle mode.I give you the current jsx and css files.
+
+App.js
+
+import './App.css';
+import About from './component/about/About';
+import Contact from './component/contact/Contact';
+import Hero from './component/hero/Hero';
+import Projects from './component/projects/Projects';
+
+function App() {
+  return (
+    <div className="App">
+      <Hero />
+      <About />
+      <Projects />
+      <Contact />
+    </div>
+  );
+}
+
+export default App;
+
+App.css
+
+* {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #F7F5F0;
+  --dark: #171923;
+  --accent: #FF6339;
+  --surface: #E7E3DC;
+  --text: #555555;
+  --border: #DAD6CE;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--dark);
+}
+
+p {
+  color: var(--text);
+}
+
+Hero.jsx
+
+import './hero.css'
+import me from './../../img/rajini.png'
+
+const Hero = () => {
+
+  return (
+    <div className="hero">
+      <nav>
+        <h2>Dr Doom</h2>
+
+        <ul className='nav-items'>
+          <li><a href>Home</a></li>
+          <li><a href>About</a></li>
+          <li><a href>Projects</a></li>
+          <li><a href>Services</a></li>
+          <li><a href>Contact</a></li>
+        </ul>
+      </nav>
+      <div className="hero-container">
+        <div className="hero-left">
+          <div className="hero-left-wrapper">
+            <h4>Hello, I'm</h4>
+            <h1>Victor Von <span className='surname'>Doom</span></h1>
+            <h3>Graphic Designer & Creator</h3>
+            <div className="buttons">
+              <button className='about-button'>About Me →</button>
+              <button className='project-button'>View Projects</button>
+            </div>
+          </div>
+        </div>
+        <div className="hero-right">
+          <div className="hero-bg"></div>
+          <img src={me} alt="" />
+        </div>
+      </div>
+    </div>
+  )
+}
+export default Hero
+
+hero.css
+
+.hero {
+    height: 100vh;
+}
+
+nav {
+    display: flex;
+    background-color: var(--bg);
+    justify-content: space-between;
+    height: 48px;
+    align-items: center;
+    padding: 5px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-items {
+    list-style: none;
+    width: 30%;
+    display: flex;
+    justify-content: space-between;
+    color: var(--dark);
+}
+
+.nav-items li {
+    cursor: pointer;
+}
+
+.nav-items li:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.hero-container {
+    height: calc(100vh - 48px);
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.hero-left {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-left-wrapper {
+    padding: 50px;
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hero-left-wrapper h4 {
+    color: var(--accent);
+    font-size: 30px;
+    font-weight: 300;
+}
+
+.hero-left-wrapper h1 {
+    font-size: 50px;
+    font-weight: 600;
+}
+
+.surname {
+    color: var(--accent);
+}
+
+.hero-left-wrapper h3 {
+    font-size: 35px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.buttons button {
+    font-size: 20px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.buttons button:hover {
+    transform: scale(1.05);
+}
+
+.about-button {
+    background-color: var(--accent);
+    color: white;
+}
+
+.project-button {
+    border: 1px solid var(--dark);
+}
+
+.hero-right {
+    flex: 1;
+    position: relative;
+    height: 100%;
+}
+
+.hero-bg {
+    clip-path: polygon(100% 0%, 100% 47%, 100% 100%, 25% 100%, 0% 50%, 25% 0%);
+    background-color: var(--accent);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    right: 50px;
+}
+
+About.jsx
+
+import './about.css'
+import photo from './../../img/rajini-fans-assemble-share-your-best-desktop-wallpaper-of-v0-jdkghl12haoe1.webp'
+import Focus from '../focus/Focus'
+
+const About = () => {
+    return (
+        <div className='about'>
+            <div className="about-left">
+                <div className="about-card bg"></div>
+                <div className="about-card main">
+                    <img src={photo} alt="" className="about-img" />
+                </div>
+            </div>
+            <div className="about-right">
+                <h1 className="about-title">About Me</h1>
+                <p className="about-desc">
+                    I'm a passionate graphic designer focused on creating creative, professional, and visually engaging designs.
+                </p>
+                <div className="about-focus">
+                    <h2 className="about-focus-title">My Focus</h2>
+                    <Focus />
+                </div>
+            </div>
+        </div>
+    )
+}
+export default About
+
+about.css
+
+.about {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.about-left {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 100%;
+}
+
+.about-card {
+    width: 60%;
+    height: 70vh;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-card.bg {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    background-color: #333;
+}
+
+.about-card.main {
+    z-index: 99;
+}
+
+.about-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-right {
+    flex: 1;
+    padding-right: 30px;
+}
+
+.about-award-img {
+    height: 120px;
+    width: 120px;
+    border-radius: 20px;
+}
+
+.about-title {
+    font-weight: 400;
+}
+
+.about-desc {
+    color: var(--text);
+}
+
+.about-focus {
+    margin-top: 50px;
+}
+
+.about-focus-title {
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.about-award {
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+Focus.jsx
+
+import './focus.css'
+
+const Focus = () => {
+
+    const focuses = [
+        "Brand Identity", 
+        "Poster, Design", 
+        "Social Media Design", 
+        "Creative Design"
+    ]
+
+    return (
+       <div className="focus-grid">
+            {focuses.map((focus, index) => (
+                <div className="focus-card" key={index}>
+                    {focus}
+                </div>
+            ))}
+       </div>
+    )
+}
+export default Focus
+
+focus.css
+
+.focus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.focus-card {
+    padding: 25px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 500;
+}
+
+Projects.jsx
+
+import './projects.css'
+
+const Projects = () => {
+
+    const doom = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTifPwBLogtd0lGjgG6oLqs9EGPKwOWxMmv-E75QqlXmQ&s"
+
+    return (
+        <div className="projects">
+            <h1 className='projects-title'>Projects</h1>
+            <div className="project-grid">
+                <div className="grid-item">
+                    <img src={doom} alt="" />
+                    <h4>Project 1</h4>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Autem voluptates quaerat repellat dolore odit eos nihil quisquam voluptatem molestiae sequi.</p>
+                    <button>Review Project</button>
+                </div>
+                <div className="grid-item">
+                    <img src={doom} alt="" />
+                    <h4>Project 1</h4>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Autem voluptates quaerat repellat dolore odit eos nihil quisquam voluptatem molestiae sequi.</p>
+                    <button>Review Project</button>
+                </div>
+                <div className="grid-item">
+                    <img src={doom} alt="" />
+                    <h4>Project 1</h4>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Autem voluptates quaerat repellat dolore odit eos nihil quisquam voluptatem molestiae sequi.</p>
+                    <button>Review Project</button>
+                </div>
+                <div className="grid-item">
+                    <img src={doom} alt="" />
+                    <h4 className='grid-title'>Project 1</h4>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Autem voluptates quaerat repellat dolore odit eos nihil quisquam voluptatem molestiae sequi.</p>
+                    <button>Review Project</button>
+                </div>
+                <div className="grid-item">
+                    <img src={doom} alt="" />
+                    <h4>Project 1</h4>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Autem voluptates quaerat repellat dolore odit eos nihil quisquam voluptatem molestiae sequi.</p>
+                    <button>Review Project</button>
+                </div>
+                <div className="grid-item">
+                    <img src={doom} alt="" />
+                    <h4>Project 1</h4>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Autem voluptates quaerat repellat dolore odit eos nihil quisquam voluptatem molestiae sequi.</p>
+                    <button>Review Project</button>
+                </div>
+                
+            </div>
+        </div>
+    )
+}
+
+export default Projects
+
+projects.css
+
+.projects {
+    padding: 0 8%;
+}
+
+.projects-title {
+    font-size: 45px;
+    font-weight: 400;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: center;
+    gap: 60px;
+}
+
+.grid-item {
+    width: 300px;
+    background-color: var(--accent);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.project-grid img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.grid-title {
+    margin-bottom: 10px;
+}
+
+.grid-item p {
+    color: white;
+    width: 100%;
+    line-height: 1.6;
+    font-size: 14px;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+.grid-item button {
+    font-size: 20px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.grid-item button:hover {
+    transform: scale(1.05);
+}
+
+Contact.jsx
+
+import './contact.css';
+import { FaInstagram, FaWhatsapp, FaEnvelope } from 'react-icons/fa';
+import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
+
+const Contact = () => {
+    return (
+        <section className="contact">
+            <div className="contact-heading">
+                <h4>GET IN TOUCH</h4>
+                <h1>Have a project in mind?</h1>
+                <p>
+                    Let's turn your ideas into something creative.
+                    Feel free to reach out!
+                </p>
+            </div>
+
+            <div className="contact-options">
+                <a
+                    href='https://instagram.com/username'
+                    target="_blank"
+                    rel="noreferrer"
+                    className='contact-card'
+                >
+                    <FaInstagram size={28} />
+                    <div>
+                        <h3>Instagram</h3>
+                        <p>Send me a DM</p>
+                    </div>
+                    <FaArrowUpRightFromSquare className="contact-arrow" />
+                </a>
+
+                <a
+                    href="https://wa.me/91XXXXXXXXXX"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-card"
+                >
+                    <FaWhatsapp size={28} />
+                    <div>
+                        <h3>WhatsApp</h3>
+                        <p>Let's have a conversation</p>
+                    </div>
+                    <FaArrowUpRightFromSquare className="contact-arrow" />
+                </a>
+
+                <a
+                    href="mailto:example@gmail.com"
+                    className="contact-card"
+                >
+                    <FaEnvelope size={28} />
+                    <div>
+                        <h3>Email</h3>
+                        <p>For project enquiries</p>
+                    </div>
+                    <FaArrowUpRightFromSquare className="contact-arrow" />
+                </a>
+            </div>
+            <footer className="contact-footer">
+
+                <h3>crazydot</h3>
+
+                <div className="contact-socials">
+                    <a href="https://instagram.com/username">Instagram</a>
+                    <a href="https://wa.me/91XXXXXXXXXX">WhatsApp</a>
+                    <a href="mailto:example@gmail.com">Email</a>
+                </div>
+
+                <p>© 2026 All rights reserved.</p>
+
+            </footer>
+        </section>
+    )
+}
+
+export default Contact
+
+contact.css
+
+.contact {
+    padding: 80px 8%;
+    background: var(--bg);
+}
+
+/* Heading */
+
+.contact-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.contact-heading h4 {
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.contact-heading h1 {
+    font-size: 42px;
+    color: var(--dark);
+}
+
+.contact-heading p {
+    color: var(--text);
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* Contact cards */
+
+.contact-options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 25px;
+    width: 250px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--dark);
+    text-decoration: none;
+
+    transition: transform 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.contact-card h3 {
+    font-size: 18px;
+}
+
+.contact-card p {
+    color: var(--text);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.contact-arrow {
+    margin-left: auto;
+    font-size: 14px;
+}
+
+/* Footer */
+
+.contact-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 80px;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border);
+}
+
+.contact-socials {
+    display: flex;
+    gap: 20px;
+}
+
+.contact-socials a {
+    color: var(--dark);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-socials a:hover {
+    color: var(--accent);
+}
+
+.contact-footer p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* 
+@media (max-width: 900px) {
+    .contact-options {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-options {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-card {
+        width: 100%;
+        max-width: 350px;
+        box-sizing: border-box;
+    }
+
+    .contact-heading h1 {
+        font-size: 32px;
+    }
+
+    .contact-footer {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+ */
