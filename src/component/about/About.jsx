@@ -1,6 +1,6 @@
 import './about.css'
 import Focus from '../focus/Focus'
-import photo from './../../img/WhatsApp Image 2026-12-26 at 1.12.44 PM.jpeg'
+import photo from 'https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTEwL3dvcmxkZmFjZXNsYWJfc2Vla19hX3N0dWRpb19waG90b19vZl9hX3N1Y2Nlc3NmdWxfYnVzaW5lc3NtYW5fZV83NzAxZTU2Zi01NGZiLTRhOWUtYTY0ZC0wZWQ0ODIwNjBkNWYucG5n.png'
 
 const About = () => {
 
