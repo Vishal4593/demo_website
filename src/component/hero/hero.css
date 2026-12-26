@@ -3,8 +3,9 @@
 }
 
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  width: 100%;
   z-index: 100;
   min-height: 68px;
   display: flex;
@@ -44,8 +45,29 @@
   transition: color 0.2s ease;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--dark);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.nav-items a.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .nav-items a:hover {
   color: var(--accent);
+  text-decoration: underline;
 }
 
 .theme-toggle {
@@ -202,65 +224,38 @@
 @media (max-width: 700px) {
   .navbar {
     flex-wrap: wrap;
-    gap: 12px;
-    padding-block: 12px;
+    padding: 12px 5%;
   }
 
-  .brand {
-    margin-right: auto;
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
   }
 
   .nav-items {
+    display: none;
     order: 3;
     width: 100%;
-    justify-content: space-between;
-    gap: 10px;
-    overflow-x: auto;
-    padding: 5px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 10px 0;
+  }
+
+  .nav-items.show {
+    display: flex;
+  }
+
+  .nav-items li {
+    width: 100%;
   }
 
   .nav-items a {
-    font-size: 0.78rem;
-    white-space: nowrap;
-  }
-
-  .hero-container {
-    min-height: auto;
-    flex-direction: column;
-    text-align: center;
-    padding-top: 55px;
-    gap: 20px;
-  }
-
-  .hero-left {
-    justify-content: center;
-  }
-
-  .hero-left-wrapper {
-    padding: 0;
-  }
-
-  .hero-description {
-    margin-inline: auto;
-  }
-
-  .buttons {
-    justify-content: center;
-  }
-
-  .hero-right {
-    width: 100%;
-    min-height: 360px;
-  }
-
-  .hero-bg {
-    inset: 5% 5% 0;
-    border-radius: 45% 45% 12px 12px;
-  }
-
-  .hero-right img {
-    max-height: 400px;
-    width: min(85%, 360px);
+    display: block;
+    padding: 12px 5px;
+    font-size: 0.9rem;
   }
 }
 
