@@ -1,8 +1,9 @@
 import './hero.css'
 import { FaMoon, FaSun } from 'react-icons/fa'
-import me from "https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTEwL3dvcmxkZmFjZXNsYWJfc2Vla19hX3N0dWRpb19waG90b19vZl9hX3N1Y2Nlc3NmdWxfYnVzaW5lc3NtYW5fZV83NzAxZTU2Zi01NGZiLTRhOWUtYTY0ZC0wZWQ0ODIwNjBkNWYucG5n.png"
 
 const Hero = ({ theme, toggleTheme }) => {
+
+  const me = "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/033a2d48-6ee9-48d6-8244-b750df1b581b/dlwcmzw-a2c9658e-2426-4ebb-be90-12f99e171edc.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8wMzNhMmQ0OC02ZWU5LTQ4ZDYtODI0NC1iNzUwZGYxYjU4MWIvZGx3Y216dy1hMmM5NjU4ZS0yNDI2LTRlYmItYmU5MC0xMmY5OWUxNzFlZGMucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.gq_oI5Syu6XKB6biisBlvflzKWPEFXoCNbtndwfR1fc"
 
   return (
     <section className="hero" id="home">

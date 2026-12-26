@@ -1,8 +1,9 @@
 import './about.css'
 import Focus from '../focus/Focus'
-import photo from 'https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTEwL3dvcmxkZmFjZXNsYWJfc2Vla19hX3N0dWRpb19waG90b19vZl9hX3N1Y2Nlc3NmdWxfYnVzaW5lc3NtYW5fZV83NzAxZTU2Zi01NGZiLTRhOWUtYTY0ZC0wZWQ0ODIwNjBkNWYucG5n.png'
 
 const About = () => {
+
+  const photo = "https://static.wikitide.net/deathbattlewiki/9/95/Portrait.doctordoom.png"
 
   return (
     <section className="about section-container" id="about">
