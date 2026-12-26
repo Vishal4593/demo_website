@@ -1,8 +1,10 @@
 import './about.css'
-import photo from './../../img/rajini-fans-assemble-share-your-best-desktop-wallpaper-of-v0-jdkghl12haoe1.webp'
 import Focus from '../focus/Focus'
 
 const About = () => {
+
+  const photo = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRONbqHqxdTG-RBpanWlvfApll80iHUlaeqp6_MZMlfHg&s=10"
+
   return (
     <section className="about section-container" id="about">
       <div className="about-left">

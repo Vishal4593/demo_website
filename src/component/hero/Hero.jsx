@@ -1,8 +1,10 @@
 import './hero.css'
-import me from './../../img/rajini.png'
 import { FaMoon, FaSun } from 'react-icons/fa'
 
 const Hero = ({ theme, toggleTheme }) => {
+
+  const me = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRONbqHqxdTG-RBpanWlvfApll80iHUlaeqp6_MZMlfHg&s=10"
+
   return (
     <section className="hero" id="home">
       <nav className="navbar">
