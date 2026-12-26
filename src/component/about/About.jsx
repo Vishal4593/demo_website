@@ -1,9 +1,8 @@
 import './about.css'
 import Focus from '../focus/Focus'
+import photo from './../../img/WhatsApp Image 2026-12-26 at 1.12.44 PM.jpeg'
 
 const About = () => {
-
-  const photo = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRONbqHqxdTG-RBpanWlvfApll80iHUlaeqp6_MZMlfHg&s=10"
 
   return (
     <section className="about section-container" id="about">

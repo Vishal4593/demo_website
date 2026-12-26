@@ -1,9 +1,8 @@
 import './hero.css'
 import { FaMoon, FaSun } from 'react-icons/fa'
+import me from "./../../img/WhatsApp Image 2026-12-26 at 1.12.44 PM.jpeg"
 
 const Hero = ({ theme, toggleTheme }) => {
-
-  const me = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRONbqHqxdTG-RBpanWlvfApll80iHUlaeqp6_MZMlfHg&s=10"
 
   return (
     <section className="hero" id="home">
