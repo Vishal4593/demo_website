@@ -54,9 +54,9 @@ const Contact = () => {
         <a href="#home" className="footer-brand">zenith agencies<span>.</span></a>
 
         <div className="contact-socials">
-          <a href="https://instagram.com/username" target="_blank" rel="noreferrer">Instagram</a>
-          <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noreferrer">WhatsApp</a>
-          <a href="mailto:example@gmail.com">Email</a>
+          <a href="https://www.instagram.com/zenith_agency07/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://wa.me/917902531448" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href="mailto:zenithagency07official@gmail.com">Email</a>
         </div>
 
         <p>© {new Date().getFullYear()} All rights reserved.</p>
